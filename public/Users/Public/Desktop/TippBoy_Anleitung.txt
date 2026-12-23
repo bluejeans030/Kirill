@@ -1,0 +1,7 @@
+# TippBoy Color 90s
+
+Öffne **TippBoy Color** direkt über das Desktop-Icon, um deine Tippgeschwindigkeit für deutsche Wörter (inkl. Ä, Ö, Ü, ß) im authentischen Gameboy-Color-Stil zu testen!
+
+- Modi: Berlin Nachwende, Uni & Kultur, Umlaut-Profi
+- Live-Score, Kombo-Multiplikator, WPM & Genauigkeit
+- Highscore wird lokal im Browser gespeichert

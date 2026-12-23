@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TippBoy Color — Berliner Tipp-Test</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    :root {
+      --shell-purple: #5b3a99;
+      --shell-purple-dark: #402473;
+      --shell-purple-light: #7c58bf;
+      --bezel: #1f2229;
+      --gbc-bg: #d9f2b4;
+      --gbc-mid: #88c070;
+      --gbc-dark: #346856;
+      --gbc-ink: #081820;
+      --gbc-accent: #e04f3e;
+      --gbc-gold: #f5b700;
+      --gbc-blue: #2d7dd2;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #141824;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Press Start 2P', 'Courier New', monospace;
+      color: var(--gbc-ink);
+      overflow: hidden;
+    }
+
+    .gbc {
+      width: min(410px, 95vw);
+      background: linear-gradient(145deg, var(--shell-purple-light), var(--shell-purple) 45%, var(--shell-purple-dark));
+      border-radius: 22px 22px 58px 22px;
+      padding: 18px 20px 26px;
+      box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.55),
+        inset 0 3px 6px rgba(255, 255, 255, 0.25),
+        inset -4px -8px 14px rgba(0, 0, 0, 0.35);
+      border: 2px solid #351b63;
+    }
+
+    .screen-bezel {
+      background: var(--bezel);
+      border-radius: 14px 14px 32px 14px;
+      padding: 16px 18px 20px;
+      position: relative;
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .bezel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 7px;
+      color: #8c92a4;
+      letter-spacing: 0.5px;
+    }
+
+    .power-led {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .led-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff2b4a;
+      box-shadow: 0 0 8px #ff2b4a;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .lcd {
+      background: var(--gbc-bg);
+      border: 4px solid #0d161b;
+      border-radius: 4px;
+      padding: 10px;
+      min-height: 256px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(8, 24, 32, 0.04) 0px,
+          rgba(8, 24, 32, 0.04) 2px,
+          transparent 2px,
+          transparent 4px
+        );
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--gbc-dark);
+      color: var(--gbc-ink);
+    }
+
+    .hud span b {
+      color: var(--gbc-accent);
+    }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 8px 2px;
+    }
+
+    .title {
+      font-size: 13px;
+      color: var(--gbc-dark);
+      text-shadow: 2px 2px 0 var(--gbc-mid);
+      line-height: 1.45;
+    }
+
+    .subtitle {
+      font-size: 7px;
+      color: var(--gbc-ink);
+      line-height: 1.6;
+    }
+
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .mode-btn {
+      font-family: inherit;
+      font-size: 8px;
+      padding: 7px 8px;
+      background: var(--gbc-mid);
+      color: var(--gbc-ink);
+      border: 2px solid var(--gbc-ink);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.08s;
+    }
+
+    .mode-btn:hover, .mode-btn.active {
+      background: var(--gbc-gold);
+      transform: translateX(3px);
+    }
+
+    .word-box {
+      width: 100%;
+      background: #eef9d6;
+      border: 3px solid var(--gbc-dark);
+      padding: 12px 6px;
+      font-size: 14px;
+      letter-spacing: 1px;
+      word-break: break-word;
+    }
+
+    .char-ok { color: #1f7a3e; }
+    .char-err { color: var(--gbc-accent); text-decoration: underline; }
+    .char-cur { background: var(--gbc-gold); color: var(--gbc-ink); }
+    .char-rem { color: #3c5448; opacity: 0.7; }
+
+    .typing-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 11px;
+      padding: 8px;
+      border: 3px solid var(--gbc-ink);
+      background: #ffffff;
+      color: var(--gbc-ink);
+      outline: none;
+      text-align: center;
+      user-select: text;
+    }
+
+    .typing-input:focus {
+      border-color: var(--gbc-blue);
+      box-shadow: 0 0 0 2px var(--gbc-gold);
+    }
+
+    .timer-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--gbc-mid);
+      border: 2px solid var(--gbc-ink);
+    }
+
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gbc-accent), var(--gbc-gold), #2e9e4c);
+      transition: width 0.1s linear;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      width: 100%;
+      font-size: 8px;
+    }
+
+    .stat-card {
+      background: #eef9d6;
+      border: 2px solid var(--gbc-dark);
+      padding: 6px 4px;
+      line-height: 1.5;
+    }
+
+    .stat-card b {
+      display: block;
+      font-size: 10px;
+      color: var(--gbc-accent);
+    }
+
+    .combo-pill {
+      font-size: 7px;
+      background: var(--gbc-blue);
+      color: #fff;
+      padding: 3px 6px;
+      border: 2px solid var(--gbc-ink);
+    }
+
+    .gbc-label {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: #cbd5e1;
+      font-style: italic;
+    }
+
+    .gbc-label .c1 { color: #ff4f64; }
+    .gbc-label .c2 { color: #54c7fc; }
+    .gbc-label .c3 { color: #ffd447; }
+    .gbc-label .c4 { color: #67d96f; }
+    .gbc-label .c5 { color: #c77dff; }
+
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 8px;
+    }
+
+    .dpad {
+      position: relative;
+      width: 82px;
+      height: 82px;
+    }
+
+    .dpad-h, .dpad-v {
+      position: absolute;
+      background: #23252d;
+      border-radius: 5px;
+      box-shadow: 0 3px 0 #121318;
+    }
+    .dpad-h { top: 27px; left: 0; width: 82px; height: 28px; }
+    .dpad-v { left: 27px; top: 0; width: 28px; height: 82px; }
+    .dpad-c {
+      position: absolute;
+      left: 31px;
+      top: 31px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #17181f;
+    }
+
+    .ab-buttons {
+      display: flex;
+      gap: 14px;
+      transform: rotate(-18deg);
+    }
+
+    .btn-round {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #15171e;
+      background: #252834;
+      color: #c2cadb;
+      font-family: inherit;
+      font-size: 9px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #111319;
+    }
+
+    .btn-round:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #111319;
+    }
+
+    .meta-row {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .pill-btn {
+      font-family: inherit;
+      font-size: 6px;
+      color: #d9d1ef;
+      background: #332057;
+      border: 1px solid #22133d;
+      padding: 5px 10px;
+      border-radius: 10px;
+      transform: rotate(-16deg);
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="gbc" aria-label="TippBoy Color Gameboy">
+    <div class="screen-bezel">
+      <div class="bezel-top">
+        <div class="power-led"><span class="led-dot"></span><span>POWER</span></div>
+        <span id="soundStatus">SFX: AN</span>
+      </div>
+
+      <section class="lcd">
+        <div class="hud">
+          <span>PKT: <b id="scoreVal">0</b></span>
+          <span>BEST: <b id="bestVal">0</b></span>
+          <span>WPM: <b id="wpmVal">0</b></span>
+        </div>
+
+        <!-- START SCREEN -->
+        <div id="screenStart" class="stage">
+          <div class="title">TIPPBOY<br />COLOR 90s</div>
+          <div class="subtitle">Deutscher Tipp-Test<br />im Berliner Stil</div>
+          <div class="mode-list">
+            <button class="mode-btn active" data-mode="berlin">► BERLIN NACHWENDE</button>
+            <button class="mode-btn" data-mode="uni">  UNI &amp; KULTUR</button>
+            <button class="mode-btn" data-mode="profi">  UMLAUT-PROFI (ÄÖÜß)</button>
+          </div>
+          <div class="subtitle">Taste [A] / ENTER zum Start</div>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div id="screenPlay" class="stage hidden">
+          <div class="timer-bar-wrap">
+            <div id="timerBar" class="timer-bar"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; width:100%; font-size:7px; align-items:center;">
+            <span id="timeLeftVal">60s</span>
+            <span id="comboPill" class="combo-pill">KOMBO x1</span>
+            <span id="accVal">100%</span>
+          </div>
+          <div id="wordBox" class="word-box"></div>
+          <input
+            id="typingInput"
+            class="typing-input"
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            placeholder="Wort tippen..."
+          />
+          <div class="subtitle" style="font-size:6px;">SPACE / ENTER = nächstes Wort</div>
+        </div>
+
+        <!-- GAME OVER SCREEN -->
+        <div id="screenEnd" class="stage hidden">
+          <div class="title">RUNDE<br />BEENDET!</div>
+          <div class="stats-grid">
+            <div class="stat-card">SCORE<b id="endScore">0</b></div>
+            <div class="stat-card">WPM<b id="endWpm">0</b></div>
+            <div class="stat-card">WÖRTER<b id="endWords">0</b></div>
+            <div class="stat-card">GENAU<b id="endAcc">0%</b></div>
+          </div>
+          <div id="endRank" class="subtitle">RANG: BERLINER TIPP-STAR</div>
+          <div class="subtitle">[A] / ENTER = NOCHMAL</div>
+        </div>
+      </section>
+
+      <div class="gbc-label">
+        GAME BOY <span class="c1">C</span><span class="c2">O</span><span class="c3">L</span><span class="c4">O</span><span class="c5">R</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="dpad" aria-hidden="true">
+        <div class="dpad-h"></div>
+        <div class="dpad-v"></div>
+        <div class="dpad-c"></div>
+      </div>
+      <div class="ab-buttons">
+        <button id="btnB" class="btn-round" title="Zurück / Menü">B</button>
+        <button id="btnA" class="btn-round" title="Start / Bestätigen">A</button>
+      </div>
+    </div>
+
+    <div class="meta-row">
+      <button id="btnSelect" class="pill-btn">SELECT</button>
+      <button id="btnStart" class="pill-btn">START</button>
+    </div>
+  </main>
+
+  <script>
+    const WORD_BANKS = {
+      berlin: [
+        "Krumme Lanke", "Museumsinsel", "Mauerpark", "Späti", "Ampelmännchen",
+        "Humboldt", "Unter den Linden", "Alexanderplatz", "Prenzlauer Berg",
+        "Ballonseide", "Loveparade", "Vokuhila", "Kopfsteinpflaster", "Spree",
+        "Schinkel", "Fernsehturm", "Kreuzberg", "Berliner", "Currywurst",
+        "Nachwendezeit", "Clubkultur", "Techno", "Grunewald", "Schreibtisch",
+        "Platte", "Kassetten", "Skater", "U-Bahn", "S-Bahn", "Kulturforum",
+        "Ostkreuz", "Weltzeituhr", "Fahrrad", "Sommerabend", "Badesee", "Kiez"
+      ],
+      uni: [
+        "Humboldt-Universität", "Bibliothek", "Vorlesung", "Seminar", "Forschung",
+        "Architektur", "Museumsinsel", "Pergamon", "Seoul", "Korea", "Dreamer",
+        "Philosophie", "Geschichte", "Wissenschaft", "Denkmal", "Student",
+        "Skript", "Hauptgebäude", "Ehrenhof", "Kolloquium", "Erkenntnis",
+        "Digital", "Gestaltung", "Zukunft", "Projekt", "Kreativität", "Ausstellung",
+        "Kunsthalle", "Akademie", "Kultur", "Dialog", "Weltreise", "Stadtplan"
+      ],
+      profi: [
+        "Humboldt-Universität", "Ästhetik", "Straßenbahn", "Größengleich",
+        "Frühlingslüfte", "Übungsaufgabe", "Müggelsee", "Schlüsselbund",
+        "Bücherschrank", "Fußgängerzone", "Öffentlichkeit", "Zufälligkeit",
+        "Künstlerviertel", "Gegenwärtigkeit", "Tastaturkürzel", "Wärmequelle",
+        "Brückenüberquerung", "Süßigkeiten", "Trüffelöl", "Kühlungsborn",
+        "Schönheitsfehler", "Spreebrücke", "Außergewöhnlich", "Zurückkehren"
+      ]
+    };
+
+    const BEST_KEY = "tippboy_best_score_v1";
+    const ROUND_SECONDS = 60;
+
+    let audioCtx = null;
+    let sfxEnabled = true;
+
+    function beep(freq = 660, duration = 0.055, type = "square", gainVal = 0.04) {
+      if (!sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.value = gainVal;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch {}
+    }
+
+    const screenStart = document.getElementById("screenStart");
+    const screenPlay = document.getElementById("screenPlay");
+    const screenEnd = document.getElementById("screenEnd");
+    const modeButtons = Array.from(document.querySelectorAll(".mode-btn"));
+    const wordBox = document.getElementById("wordBox");
+    const typingInput = document.getElementById("typingInput");
+    const scoreVal = document.getElementById("scoreVal");
+    const bestVal = document.getElementById("bestVal");
+    const wpmVal = document.getElementById("wpmVal");
+    const timeLeftVal = document.getElementById("timeLeftVal");
+    const timerBar = document.getElementById("timerBar");
+    const comboPill = document.getElementById("comboPill");
+    const accVal = document.getElementById("accVal");
+    const soundStatus = document.getElementById("soundStatus");
+
+    let mode = "berlin";
+    let state = "start"; // start | play | end
+    let currentWord = "";
+    let usedWords = [];
+    let score = 0;
+    let best = Number(localStorage.getItem(BEST_KEY) || "0");
+    let wordsDone = 0;
+    let correctChars = 0;
+    let totalCharsTyped = 0;
+    let streak = 0;
+    let startTime = 0;
+    let timeLeft = ROUND_SECONDS;
+    let timerId = null;
+
+    bestVal.textContent = String(best);
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      modeButtons.forEach((btn) => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle("active", active);
+        const label = btn.textContent.replace(/^[►\s]+/, "");
+        btn.textContent = (active ? "► " : "  ") + label;
+      });
+      beep(520, 0.04);
+    }
+
+    function pickWord() {
+      const bank = WORD_BANKS[mode];
+      if (usedWords.length >= bank.length) usedWords = [];
+      let candidate = bank[Math.floor(Math.random() * bank.length)];
+      let guard = 0;
+      while (usedWords.includes(candidate) && guard++ < 20) {
+        candidate = bank[Math.floor(Math.random() * bank.length)];
+      }
+      usedWords.push(candidate);
+      currentWord = candidate;
+      renderWord("");
+    }
+
+    function renderWord(typed) {
+      let html = "";
+      for (let i = 0; i < currentWord.length; i++) {
+        const ch = currentWord[i] === " " ? "&nbsp;" : currentWord[i];
+        if (i < typed.length) {
+          if (typed[i] === currentWord[i]) {
+            html += `<span class="char-ok">${ch}</span>`;
+          } else {
+            html += `<span class="char-err">${ch}</span>`;
+          }
+        } else if (i === typed.length) {
+          html += `<span class="char-cur">${ch}</span>`;
+        } else {
+          html += `<span class="char-rem">${ch}</span>`;
+        }
+      }
+      wordBox.innerHTML = html;
+    }
+
+    function updateHud() {
+      scoreVal.textContent = String(score);
+      bestVal.textContent = String(best);
+      const elapsedMin = Math.max((Date.now() - startTime) / 60000, 1 / 60);
+      const wpm = state === "play" ? Math.round((correctChars / 5) / elapsedMin) : Number(wpmVal.textContent);
+      wpmVal.textContent = String(Math.max(0, wpm));
+      const acc = totalCharsTyped === 0 ? 100 : Math.round((correctChars / totalCharsTyped) * 100);
+      accVal.textContent = `${Math.max(0, Math.min(100, acc))}%`;
+      const mult = Math.min(5, 1 + Math.floor(streak / 3));
+      comboPill.textContent = `KOMBO x${mult}`;
+    }
+
+    function startGame() {
+      state = "play";
+      score = 0;
+      wordsDone = 0;
+      correctChars = 0;
+      totalCharsTyped = 0;
+      streak = 0;
+      usedWords = [];
+      timeLeft = ROUND_SECONDS;
+      startTime = Date.now();
+      wpmVal.textContent = "0";
+      scoreVal.textContent = "0";
+      accVal.textContent = "100%";
+      timeLeftVal.textContent = `${ROUND_SECONDS}s`;
+      timerBar.style.width = "100%";
+
+      screenStart.classList.add("hidden");
+      screenEnd.classList.add("hidden");
+      screenPlay.classList.remove("hidden");
+
+      pickWord();
+      typingInput.value = "";
+      typingInput.focus();
+      beep(784, 0.08);
+      setTimeout(() => beep(1046, 0.09), 80);
+
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        const elapsed = (Date.now() - startTime) / 1000;
+        timeLeft = Math.max(0, ROUND_SECONDS - elapsed);
+        timeLeftVal.textContent = `${Math.ceil(timeLeft)}s`;
+        timerBar.style.width = `${(timeLeft / ROUND_SECONDS) * 100}%`;
+        updateHud();
+        if (timeLeft <= 0) finishGame();
+      }, 100);
+    }
+
+    function finishGame() {
+      clearInterval(timerId);
+      state = "end";
+      const elapsedMin = Math.max((Date.now() - startTime) / 60000, 0.05);
+      const finalWpm = Math.round((correctChars / 5) / elapsedMin);
+      const finalAcc = totalCharsTyped === 0 ? 0 : Math.round((correctChars / totalCharsTyped) * 100);
+
+      if (score > best) {
+        best = score;
+        localStorage.setItem(BEST_KEY, String(best));
+      }
+
+      document.getElementById("endScore").textContent = String(score);
+      document.getElementById("endWpm").textContent = String(finalWpm);
+      document.getElementById("endWords").textContent = String(wordsDone);
+      document.getElementById("endAcc").textContent = `${finalAcc}%`;
+      bestVal.textContent = String(best);
+      wpmVal.textContent = String(finalWpm);
+
+      let rank = "KIEZ-ANFÄNGER";
+      if (finalWpm >= 65) rank = "BERLINER TIPP-LEGENDE";
+      else if (finalWpm >= 45) rank = "HUMBOLDT-CHAMPION";
+      else if (finalWpm >= 28) rank = "NACHWENDE-PROFI";
+      document.getElementById("endRank").textContent = `RANG: ${rank}`;
+
+      screenPlay.classList.add("hidden");
+      screenEnd.classList.remove("hidden");
+      beep(523, 0.09);
+      setTimeout(() => beep(659, 0.09), 100);
+      setTimeout(() => beep(784, 0.14), 200);
+    }
+
+    function goToMenu() {
+      clearInterval(timerId);
+      state = "start";
+      screenPlay.classList.add("hidden");
+      screenEnd.classList.add("hidden");
+      screenStart.classList.remove("hidden");
+      beep(392, 0.06);
+    }
+
+    function submitWord() {
+      const typed = typingInput.value;
+      if (!typed) return;
+      totalCharsTyped += currentWord.length;
+      if (typed === currentWord) {
+        wordsDone += 1;
+        correctChars += currentWord.length;
+        streak += 1;
+        const mult = Math.min(5, 1 + Math.floor(streak / 3));
+        score += currentWord.length * 10 * mult;
+        beep(880, 0.05);
+      } else {
+        let matched = 0;
+        for (let i = 0; i < Math.min(typed.length, currentWord.length); i++) {
+          if (typed[i] === currentWord[i]) matched++;
+        }
+        correctChars += matched;
+        streak = 0;
+        beep(190, 0.09, "sawtooth", 0.05);
+      }
+      typingInput.value = "";
+      pickWord();
+      updateHud();
+    }
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => setMode(btn.dataset.mode));
+    });
+
+    typingInput.addEventListener("input", (e) => {
+      if (state !== "play") return;
+      const val = e.target.value;
+      renderWord(val);
+      // Auto-advance cleanly once full word matches exactly
+      if (val === currentWord) {
+        submitWord();
+      }
+    });
+
+    typingInput.addEventListener("keydown", (e) => {
+      if (state !== "play") return;
+      if (e.key === "Enter" || (e.key === " " && !currentWord.includes(" "))) {
+        e.preventDefault();
+        submitWord();
+      } else if (e.key === " " && typingInput.value.length >= currentWord.length) {
+        e.preventDefault();
+        submitWord();
+      }
+    });
+
+    document.getElementById("btnA").addEventListener("click", () => {
+      if (state !== "play") startGame();
+      else submitWord();
+    });
+    document.getElementById("btnB").addEventListener("click", () => goToMenu());
+    document.getElementById("btnStart").addEventListener("click", () => {
+      if (state !== "play") startGame();
+    });
+    document.getElementById("btnSelect").addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      soundStatus.textContent = sfxEnabled ? "SFX: AN" : "SFX: AUS";
+      if (sfxEnabled) beep(700, 0.05);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (state === "start") {
+        const order = ["berlin", "uni", "profi"];
+        const idx = order.indexOf(mode);
+        if (e.key === "ArrowDown") setMode(order[(idx + 1) % order.length]);
+        if (e.key === "ArrowUp") setMode(order[(idx - 1 + order.length) % order.length]);
+        if (e.key === "Enter") startGame();
+      } else if (state === "end" && e.key === "Enter") {
+        startGame();
+      }
+    });
+  </script>
+</body>
+</html>
