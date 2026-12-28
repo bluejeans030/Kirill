@@ -6,7 +6,7 @@ Auf dem Schreibtisch steht mein dunkelblauer Laptop. Ein Klick darauf holt den L
 
 ## Live ansehen
 
-[https://bluejeans030.github.io/Kirill/](https://bluejeans030.github.io/Kirill/)
+[https://kirill-gagay.de/](https://kirill-gagay.de/)
 
 ## Hinweis zu den Grundlagen
 
@@ -26,12 +26,13 @@ yarn install
 yarn dev
 ```
 
-Für den Export für GitHub Pages:
+Für den Export (liegt danach in `out/`):
 
 ```bash
-NEXT_PUBLIC_BASE_PATH=/Kirill yarn build
-NEXT_PUBLIC_BASE_PATH=/Kirill node scripts/patchBasePath.js
+yarn build
 ```
+
+Die Seite läuft direkt im Root der Domain, `NEXT_PUBLIC_BASE_PATH` bleibt also leer.
 
 ## Kontakt
 

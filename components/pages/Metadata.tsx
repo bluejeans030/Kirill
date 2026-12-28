@@ -14,7 +14,7 @@ import {
 const { author, description } = PACKAGE_DATA;
 
 const SITE_TITLE = "Kirill Gagay — Berlin | Interaktives 3D-Portfolio";
-const SITE_URL = "https://bluejeans030.github.io/Kirill/";
+const SITE_URL = "https://kirill-gagay.de/";
 const SITE_KEYWORDS =
   "Kirill Gagay, Berlin, Portfolio, Humboldt-Universität zu Berlin, Krumme Lanke, Fernsehturm, S-Bahn Berlin, Dreamer3000, Seoul, Webentwicklung, 3D Portfolio, daedalOS";
 

@@ -381,7 +381,7 @@ export const PACKAGE_DATA = {
     email: "kirillberlin1991@gmail.com",
     name: "Kirill Gagay",
     npub: "",
-    url: "https://bluejeans030.github.io/Kirill",
+    url: "https://kirill-gagay.de",
   },
   description:
     "Persönliches 3D-Portfolio von Kirill Gagay aus Berlin: Schreibtisch mit HU Berlin, S-Bahn, Fernsehturm, Krumme Lanke, interaktivem daedalOS-Laptop und deutschem Tipp-Spiel.",

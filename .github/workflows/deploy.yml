@@ -36,8 +36,7 @@ jobs:
       - name: Build static export for GitHub Pages
         env:
           NODE_ENV: production
-          NEXT_PUBLIC_BASE_PATH: /Kirill
-        run: yarn build && node scripts/patchBasePath.js
+        run: yarn build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
