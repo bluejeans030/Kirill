@@ -1,6 +1,6 @@
 # Kirill Gagay — Berlin
 
-Meine persönliche Webseite als interaktive 3D-Szene aus Berlin: ein massiver Holzschreibtisch im Freien, links das Hauptgebäude der Humboldt-Universität zu Berlin, rechts die vorbeifahrende S-Bahn mit Berliner Skyline und dem Fernsehturm dahinter, und in der Mitte die Krumme Lanke mit ruhigem, bewegtem Wasser.
+Meine persönliche Webseite als interaktive 3D-Szene aus Berlin: ein massiver Holzschreibtisch im Freien, links der Ehrenhof der Humboldt-Universität zu Berlin und gleich daneben das Johann-von-Neumann-Haus aus Adlershof, rechts die vorbeifahrende S-Bahn mit Konzertplakaten und Graffiti an den Bögen, dahinter die Berliner Skyline mit dem Fernsehturm, und in der Mitte die Krumme Lanke mit ruhigem, bewegtem Wasser.
 
 Auf dem Schreibtisch steht mein dunkelblauer Laptop. Ein Klick darauf holt den Laptop näher heran (die Berliner Umgebung bleibt dabei sichtbar) und öffnet meinen Desktop mit den Projektordnern **Dreamer3000**, **Humboldt-Universität zu Berlin**, **HU am I**, den Fotogalerien **Seoul** und **Berlin** sowie einem kleinen deutschen **Tippspiel**.
 

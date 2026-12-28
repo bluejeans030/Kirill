@@ -76,10 +76,10 @@ export type Griff = {
 
 type Variante = { material: number; variants: number[] };
 
-const DATEI = "/models/berlin_szene.v2.5e28efc9.glb";
+const DATEI = "/models/berlin_szene.v2.c0fa2480.glb";
 
 // Größe der GLB als Rückfall, falls der Server gzip schickt und keine Länge nennt
-const DATEIGROESSE = 6_427_100;
+const DATEIGROESSE = 7_816_524;
 
 // Fahrplan der S-Bahn: Fahrt in Sekunden, dann kurz Ruhe auf dem Gleis
 const FAHRT = 15;
