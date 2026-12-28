@@ -1,6 +1,6 @@
 import { MathUtils, Vector3 } from "three";
 
-export type BlickName = "hu" | "laptop" | "loeten" | "platz" | "see" | "turm";
+export type BlickName = "laptop" | "loeten" | "platz";
 
 // Ein Blick: wo der Kopf ist, wohin er schaut und was mindestens aufs Bild muss (Grad)
 export type Blick = {
@@ -72,8 +72,5 @@ export const oeffnung = (
 };
 
 export const feste = {
-  hu: blickAuf(SITZ, new Vector3(-13.3, 4.6, -22), 36, 32),
   platz: blickAuf(SITZ, new Vector3(0, 0.49, -6), 36, 50),
-  see: blickAuf(SITZ, new Vector3(1.7, 0.2, -20), 34, 27),
-  turm: blickAuf(SITZ, new Vector3(27, 8.6, -48), 34, 34),
 };

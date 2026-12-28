@@ -9,7 +9,6 @@ import {
   StyledHinweis,
   StyledHitze,
   StyledKnopf,
-  StyledLeiste,
   StyledLoeten,
   StyledOberflaeche,
 } from "components/system/BerlinScene/StyledBerlinScene";
@@ -27,13 +26,6 @@ type BerlinSceneProps = {
 };
 
 type Lage = "ausfall" | "bereit" | "laedt";
-
-const AUSBLICKE: [blick: BlickName, text: string][] = [
-  ["platz", "Sitzplatz"],
-  ["hu", "HU Berlin"],
-  ["see", "Krumme Lanke"],
-  ["turm", "Turm & S-Bahn"],
-];
 
 // So oft bauen wir nach einem GPU-Aussetzer neu auf, danach gibt's nur noch den Desktop
 const MAX_NEUSTARTS = 2;
@@ -65,14 +57,11 @@ const BerlinScene: FC<BerlinSceneProps> = ({
   const [lage, setLage] = useState<Lage>("laedt");
   const [anteil, setAnteil] = useState(0);
   const [blick, setBlick] = useState<BlickName>("platz");
-  const [zeit, setZeit] = useState<Zeit>("Tag");
-  const [hinweis, setHinweis] = useState(true);
   const [ton, setTon] = useState(true);
   const [stand, setStand] = useState(LEERER_STAND);
   const [recht, setRecht] = useState<RechtlichesSeite>();
 
   const schau = useCallback((wohin: BlickName, fertig?: () => void) => {
-    setHinweis(false);
     setBlick(wohin);
     griff.current?.geheZu(wohin, fertig);
   }, []);
@@ -87,7 +76,6 @@ const BerlinScene: FC<BerlinSceneProps> = ({
     const neu = zeitRef.current === "Tag" ? "Nacht" : "Tag";
 
     zeitRef.current = neu;
-    setZeit(neu);
     griff.current?.setzeZeit(neu).catch(egal);
   }, []);
 
@@ -171,7 +159,7 @@ const BerlinScene: FC<BerlinSceneProps> = ({
     } else {
       griff.current?.pausiere(false);
       griff.current?.geheZu("platz");
-      // Knopfleiste und Kamera sollen denselben Blick zeigen
+      // Oberfläche und Kamera sollen denselben Blick zeigen
       // eslint-disable-next-line react/set-state-in-effect
       setBlick("platz");
       if (wartetAufNeustart.current) starteNeu();
@@ -203,7 +191,7 @@ const BerlinScene: FC<BerlinSceneProps> = ({
         $bild={withBasePath("/models/berlin_vorschau.webp")}
         aria-label="3D-Ansicht: Schreibtisch am Wasser in Berlin"
         inert={isInsideLaptop}
-        onPointerDown={() => setHinweis(false)}
+        onClick={lage === "ausfall" ? onEnterLaptop : undefined}
         role="img"
       />
 
@@ -251,66 +239,22 @@ const BerlinScene: FC<BerlinSceneProps> = ({
               </StyledHinweis>
             )}
             {lage === "ausfall" && (
-              <StyledHinweis role="status">
-                3D läuft auf diesem Gerät gerade nicht. Der Desktop geht
-                trotzdem.
-              </StyledHinweis>
-            )}
-            {bereit && hinweis && (
-              <StyledHinweis>
-                Ziehen zum Umschauen. Laptop, Lötstation und Lampe kannst du
-                antippen.
-              </StyledHinweis>
-            )}
-            <StyledLeiste aria-label="Ansichten">
-              {bereit && (
-                <div>
-                  {AUSBLICKE.map(([ziel, text]) => (
-                    <StyledKnopf
-                      key={ziel}
-                      $an={blick === ziel}
-                      aria-pressed={blick === ziel}
-                      onClick={() => schau(ziel)}
-                      type="button"
-                    >
-                      {text}
-                    </StyledKnopf>
-                  ))}
-                </div>
-              )}
-              <div>
-                <StyledKnopf onClick={oeffneLaptop} type="button">
-                  Laptop öffnen
+              <>
+                <StyledHinweis role="status">
+                  3D läuft auf diesem Gerät gerade nicht. Der Desktop geht
+                  trotzdem, einfach auf das Bild tippen.
+                </StyledHinweis>
+                <StyledKnopf
+                  onClick={() => {
+                    neustarts.current = 0;
+                    starteNeu();
+                  }}
+                  type="button"
+                >
+                  3D neu laden
                 </StyledKnopf>
-                {bereit && (
-                  <>
-                    <StyledKnopf onClick={() => schau("loeten")} type="button">
-                      Lötstation
-                    </StyledKnopf>
-                    <StyledKnopf
-                      aria-label={
-                        zeit === "Tag" ? "Auf Nacht stellen" : "Auf Tag stellen"
-                      }
-                      onClick={wechselZeit}
-                      type="button"
-                    >
-                      {zeit === "Tag" ? "Nacht" : "Tag"}
-                    </StyledKnopf>
-                  </>
-                )}
-                {lage === "ausfall" && (
-                  <StyledKnopf
-                    onClick={() => {
-                      neustarts.current = 0;
-                      starteNeu();
-                    }}
-                    type="button"
-                  >
-                    3D neu laden
-                  </StyledKnopf>
-                )}
-              </div>
-            </StyledLeiste>
+              </>
+            )}
           </>
         )}
       </StyledOberflaeche>

@@ -87,9 +87,13 @@ export const StyledOberflaeche = styled.div`
   > * {
     pointer-events: auto;
   }
+
+  > button {
+    align-self: center;
+  }
 `;
 
-export const StyledKnopf = styled.button<{ $an?: boolean }>`
+export const StyledKnopf = styled.button`
   ${GLAS}
   border-radius: 12px;
   cursor: pointer;
@@ -101,13 +105,6 @@ export const StyledKnopf = styled.button<{ $an?: boolean }>`
   touch-action: manipulation;
   white-space: nowrap;
 
-  ${({ $an }) =>
-    $an &&
-    `
-    background-color: rgb(248 250 252 / 92%);
-    color: #131826;
-  `}
-
   &:active {
     transform: scale(0.97);
   }
@@ -115,42 +112,6 @@ export const StyledKnopf = styled.button<{ $an?: boolean }>`
   &:focus-visible {
     outline: 2px solid #ffd27a;
     outline-offset: 2px;
-  }
-`;
-
-export const StyledLeiste = styled.nav`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  justify-content: center;
-
-  > div {
-    display: flex;
-    gap: 6px;
-  }
-
-  @media (width <= 560px) {
-    align-self: stretch;
-
-    > div {
-      width: 100%;
-    }
-
-    ${StyledKnopf} {
-      flex: 1 1 auto;
-      font-size: 13px;
-      padding: 0 7px;
-    }
-  }
-
-  @media (height <= 480px) {
-    flex-wrap: nowrap;
-    gap: 6px;
-
-    ${StyledKnopf} {
-      font-size: 13px;
-      padding: 0 9px;
-    }
   }
 `;
 
