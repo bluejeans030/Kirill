@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tippspiel</title>
+    <style>
+      @font-face {
+        font-family: Kiezpixel;
+        src: url("../../System/Schriften/Kiezpixel.woff2") format("woff2");
+      }
+
+      :root {
+        --nacht: #0f1430;
+        --haus: #1d2655;
+        --rand: #3b4d86;
+        --hell: #f7f5ec;
+        --matt: #a9b3dc;
+        --gelb: #ffcf3f;
+        --rot: #ff6b5e;
+        --gruen: #7ee08a;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        background: var(--nacht);
+        color: var(--hell);
+        display: flex;
+        flex-direction: column;
+        font: 12px/1.7 Kiezpixel, ui-monospace, monospace;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      header {
+        align-items: center;
+        border-bottom: 4px solid var(--haus);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        padding: 8px 14px;
+      }
+
+      header span {
+        color: var(--matt);
+      }
+
+      header b,
+      dd {
+        color: var(--gelb);
+        font-weight: 400;
+      }
+
+      header button {
+        margin-left: auto;
+      }
+
+      button {
+        background: var(--haus);
+        border: 4px solid var(--rand);
+        color: var(--hell);
+        cursor: pointer;
+        font: inherit;
+        min-height: 44px;
+        padding: 6px 14px;
+        touch-action: manipulation;
+      }
+
+      button:hover,
+      button:focus-visible {
+        background: var(--gelb);
+        border-color: var(--hell);
+        color: var(--nacht);
+        outline: 0;
+      }
+
+      button:disabled {
+        opacity: 0.4;
+      }
+
+      main {
+        display: grid;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 16px;
+      }
+
+      section {
+        display: grid;
+        gap: 16px;
+        justify-items: center;
+        margin: auto;
+        max-width: 620px;
+        text-align: center;
+        width: 100%;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      h1,
+      h2 {
+        color: var(--gelb);
+        font-size: clamp(20px, 6vw, 40px);
+        font-weight: 400;
+        line-height: 1.35;
+      }
+
+      #modi {
+        display: grid;
+        gap: 10px;
+        width: min(100%, 420px);
+      }
+
+      #spiel {
+        align-content: start;
+        margin-block: 0 auto;
+      }
+
+      #lage {
+        color: var(--matt);
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      #kombo.heiss {
+        color: var(--gelb);
+      }
+
+      #wort {
+        font-size: clamp(16px, 5vw, 32px);
+        line-height: 1.5;
+        min-height: 3em;
+        display: grid;
+        place-content: center;
+        overflow-wrap: anywhere;
+      }
+
+      #wort .ok {
+        color: var(--gruen);
+      }
+
+      #wort .falsch {
+        color: var(--rot);
+        text-decoration: underline;
+      }
+
+      #wort .dran {
+        background: var(--gelb);
+        color: var(--nacht);
+      }
+
+      input {
+        background: var(--hell);
+        border: 4px solid var(--rand);
+        border-radius: 0;
+        color: var(--nacht);
+        font: 16px/1.5 Kiezpixel, ui-monospace, monospace;
+        outline: 0;
+        padding: 12px 8px;
+        text-align: center;
+        user-select: text;
+        -webkit-user-select: text;
+        width: 100%;
+      }
+
+      input:focus {
+        border-color: var(--gelb);
+      }
+
+      dl {
+        display: grid;
+        gap: 10px 28px;
+        grid-template-columns: auto auto;
+        text-align: left;
+      }
+
+      dd {
+        text-align: right;
+      }
+
+      .knoepfe {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      /* Die S-Bahn ist die Uhr: Ist sie rechts raus, ist die Runde rum */
+      footer {
+        flex: none;
+        height: clamp(56px, 16vh, 104px);
+        overflow: hidden;
+        position: relative;
+      }
+
+      footer svg {
+        bottom: 0;
+        height: 100%;
+        position: absolute;
+      }
+
+      footer {
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 52' shape-rendering='crispEdges'%3E%3Cpath fill='%231d2655' d='M0 52V30h18v-8h14v12h10V18h20v14h12v-6h16v10h22V24h12v-6h10v18h18V28h22v8h30v-9h14v-7h18v14h10V22h24v10h14v-6h18v4h18v22z'/%3E%3Cpath fill='%23ffcf3f' d='M6 34h2v2H6zM46 22h2v2h-2zM54 28h2v2h-2zM82 32h2v2h-2zM126 24h2v2h-2zM216 24h2v2h-2zM240 28h2v2h-2zM280 30h2v2h-2zM306 36h2v2h-2z'/%3E%3Cpath fill='%23090c1f' d='M0 48h320v4H0z'/%3E%3C/svg%3E")
+          left bottom / auto 100% repeat-x;
+      }
+
+      #turm {
+        left: 62%;
+      }
+
+      #bahn {
+        bottom: 8px;
+        height: 20px;
+        left: 0;
+        width: 96px;
+      }
+
+      @media (height < 420px) {
+        main {
+          padding-block: 8px;
+        }
+
+        section {
+          gap: 8px;
+        }
+
+        #wort {
+          min-height: 1.6em;
+        }
+
+        footer {
+          height: 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span>Punkte <b id="punkte">0</b></span>
+      <span>Rekord <b id="rekord">0</b></span>
+      <span>WPM <b id="wpm">0</b></span>
+      <button id="ton" type="button" aria-pressed="true">Ton an</button>
+    </header>
+
+    <main>
+      <section id="menue">
+        <h1>Tippspiel</h1>
+        <p>60 Sekunden. So viele Wörter, wie du schaffst.</p>
+        <div id="modi">
+          <button data-modus="berlin" type="button">Berlin Nachwende</button>
+          <button data-modus="uni" type="button">Uni &amp; Kultur</button>
+          <button data-modus="profi" type="button">Umlaut-Profi ÄÖÜß</button>
+        </div>
+      </section>
+
+      <section id="spiel" hidden>
+        <div id="lage">
+          <span id="zeit">60 s</span>
+          <span id="kombo">Kombo x1</span>
+          <span id="genau">100 %</span>
+        </div>
+        <div id="wort"></div>
+        <input
+          id="eingabe"
+          type="text"
+          aria-label="Wort abtippen"
+          autocapitalize="sentences"
+          autocomplete="off"
+          autocorrect="off"
+          enterkeyhint="next"
+          placeholder="Los, tipp!"
+          spellcheck="false"
+        />
+        <div class="knoepfe">
+          <button id="weiter" type="button">Wort abschicken</button>
+          <button id="abbruch" type="button">Menü</button>
+        </div>
+      </section>
+
+      <section id="ende" hidden>
+        <h2 id="rang"></h2>
+        <dl>
+          <dt>Punkte</dt>
+          <dd id="ePunkte"></dd>
+          <dt>WPM</dt>
+          <dd id="eWpm"></dd>
+          <dt>Wörter</dt>
+          <dd id="eWoerter"></dd>
+          <dt>Genauigkeit</dt>
+          <dd id="eGenau"></dd>
+        </dl>
+        <p id="neuerRekord" hidden>Neuer Rekord!</p>
+        <div class="knoepfe">
+          <button id="nochmal" type="button">Nochmal</button>
+          <button id="zumMenue" type="button">Anderer Modus</button>
+        </div>
+      </section>
+    </main>
+
+    <footer aria-hidden="true">
+      <svg id="turm" viewBox="0 0 10 52" shape-rendering="crispEdges">
+        <path fill="#3b4d86" d="M4 52V18h2v34zM2 14h6v4H2zM1 15h8v2H1zM4 8h2v6H4z" />
+        <path fill="#ff6b5e" d="M4 0h1v3H4zm0 5h1v3H4z" />
+        <path fill="#f7f5ec" d="M4 3h1v2H4z" />
+      </svg>
+      <svg id="bahn" viewBox="0 0 48 10" shape-rendering="crispEdges">
+        <path fill="#d9382e" d="M1 1h46v1h1v7H0V2h1z" />
+        <path fill="#e8b84a" d="M0 5h48v3H0z" />
+        <path fill="#14151c" d="M2 2h5v3H2zm7 0h5v3H9zm7 0h5v3h-5zm9 0h5v3h-5zm7 0h5v3h-5zm7 0h6v3h-6zM23 1h1v8h-1zM4 9h4v1H4zm12 0h4v1h-4zm12 0h4v1h-4zm12 0h4v1h-4z" />
+      </svg>
+    </footer>
+
+    <script>
+      const WOERTER = {
+        berlin: [
+          "Krumme Lanke", "Museumsinsel", "Mauerpark", "Späti", "Ampelmännchen",
+          "Humboldt", "Unter den Linden", "Alexanderplatz", "Prenzlauer Berg",
+          "Ballonseide", "Loveparade", "Vokuhila", "Kopfsteinpflaster", "Spree",
+          "Schinkel", "Fernsehturm", "Kreuzberg", "Berliner", "Currywurst",
+          "Nachwendezeit", "Clubkultur", "Techno", "Grunewald", "Schreibtisch",
+          "Platte", "Kassetten", "Skater", "U-Bahn", "S-Bahn", "Kulturforum",
+          "Ostkreuz", "Weltzeituhr", "Fahrrad", "Sommerabend", "Badesee", "Kiez"
+        ],
+        uni: [
+          "Humboldt-Universität", "Bibliothek", "Vorlesung", "Seminar", "Forschung",
+          "Architektur", "Museumsinsel", "Pergamon", "Seoul", "Korea", 
+          "Philosophie", "Geschichte", "Wissenschaft", "Denkmal", "Student",
+          "Skript", "Hauptgebäude", "Ehrenhof", "Kolloquium", "Erkenntnis",
+          "Digital", "Gestaltung", "Zukunft", "Projekt", "Kreativität", "Ausstellung",
+          "Kunsthalle", "Akademie", "Kultur", "Dialog", "Weltreise", "Stadtplan"
+        ],
+        profi: [
+          "Humboldt-Universität", "Ästhetik", "Straßenbahn", "Größenwahn",
+          "Frühlingslüfte", "Übungsaufgabe", "Müggelsee", "Schlüsselbund",
+          "Bücherschrank", "Fußgängerzone", "Öffentlichkeit", "Zufällig",
+          "Künstlerviertel", "Gegenwärtig", "Tastaturkürzel", "Wärmequelle",
+          "Brückenüberquerung", "Süßigkeiten", "Trüffelöl", "Kühlungsborn",
+          "Schönheitsfehler", "Spreebrücke", "Außergewöhnlich", "Zurückkehren"
+        ]
+      };
+
+      // Der Schlüssel bleibt der alte, sonst wären alle Rekorde weg
+      const REKORD = "tippboy_best_score_v1";
+      const TON = "tippspiel_ton";
+      const RUNDE = 60;
+
+      const $ = (id) => document.getElementById(id);
+      const eingabe = $("eingabe");
+      const modi = [...document.querySelectorAll("[data-modus]")];
+
+      // Im privaten Modus kann der Speicher dicht sein, dann geht's ohne
+      const merke = (name, wert) => {
+        try {
+          localStorage.setItem(name, wert);
+        } catch {}
+      };
+      const erinnere = (name) => {
+        try {
+          return localStorage.getItem(name);
+        } catch {
+          return null;
+        }
+      };
+
+      let modus = "berlin";
+      let laeuft = false;
+      let wort = "";
+      let stapel = [];
+      let punkte = 0;
+      let rekord = Number(erinnere(REKORD)) || 0;
+      let woerter = 0;
+      let richtig = 0;
+      let getippt = 0;
+      let serie = 0;
+      let start = 0;
+      let uhr = 0;
+      let ton = erinnere(TON) !== "aus";
+      let audio;
+
+      const piep = (hz, dauer = 0.06, wann = 0, form = "square") => {
+        if (!ton) return;
+        try {
+          audio ||= new (window.AudioContext || window.webkitAudioContext)();
+          if (audio.state === "suspended") audio.resume();
+
+          const los = audio.currentTime + wann;
+          const osz = audio.createOscillator();
+          const laut = audio.createGain();
+
+          osz.type = form;
+          osz.frequency.value = hz;
+          laut.gain.setValueAtTime(0.04, los);
+          laut.gain.exponentialRampToValueAtTime(0.001, los + dauer);
+          osz.connect(laut).connect(audio.destination);
+          osz.start(los);
+          osz.stop(los + dauer);
+        } catch {}
+      };
+      const melodie = (toene, takt = 0.09) =>
+        toene.forEach((hz, i) => hz && piep(hz, takt * 1.4, i * takt));
+
+      const faktor = () => Math.min(5, 1 + Math.floor(serie / 3));
+      const wpm = () =>
+        Math.round(richtig / 5 / Math.max((Date.now() - start) / 60000, 1 / 60));
+      const genau = () =>
+        getippt ? `${Math.round((richtig / getippt) * 100)} %` : "100 %";
+
+      const zeige = (id) =>
+        ["menue", "spiel", "ende"].forEach((s) => ($(s).hidden = s !== id));
+
+      const bahn = (anteil) => {
+        const strecke = document.body.clientWidth + 96;
+
+        $("bahn").style.transform = `translateX(${Math.round(anteil * strecke - 96)}px)`;
+      };
+
+      const maleWort = () => {
+        const da = eingabe.value;
+
+        const zeile = document.createElement("div");
+
+        [...wort].forEach((zeichen, i) => {
+          const s = document.createElement("span");
+
+          s.textContent = zeichen;
+          if (i < da.length) s.className = da[i] === zeichen ? "ok" : "falsch";
+          else if (i === da.length) s.className = "dran";
+          zeile.append(s);
+        });
+        $("wort").replaceChildren(zeile);
+      };
+
+      const anzeige = () => {
+        $("punkte").textContent = punkte;
+        $("rekord").textContent = rekord;
+        $("genau").textContent = genau();
+        $("kombo").textContent = `Kombo x${faktor()}`;
+        $("kombo").classList.toggle("heiss", faktor() > 1);
+      };
+
+      const naechstes = () => {
+        if (stapel.length === 0) {
+          stapel = [...WOERTER[modus]];
+          for (let i = stapel.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [stapel[i], stapel[j]] = [stapel[j], stapel[i]];
+          }
+        }
+        wort = stapel.pop();
+        eingabe.value = "";
+        maleWort();
+      };
+
+      const takt = () => {
+        const rest = Math.max(0, RUNDE - (Date.now() - start) / 1000);
+
+        $("zeit").textContent = `${Math.ceil(rest)} s`;
+        $("wpm").textContent = wpm();
+        bahn(1 - rest / RUNDE);
+        if (rest === 0) schluss();
+      };
+
+      const los = (neuerModus = modus) => {
+        modus = neuerModus;
+        laeuft = true;
+        punkte = woerter = richtig = getippt = serie = 0;
+        stapel = [];
+        start = Date.now();
+        zeige("spiel");
+        naechstes();
+        anzeige();
+        takt();
+        eingabe.focus();
+        clearInterval(uhr);
+        uhr = setInterval(takt, 100);
+        melodie([523, 659, 784, 1047]);
+      };
+
+      const schluss = () => {
+        const tempo = wpm();
+        const neu = punkte > rekord;
+
+        clearInterval(uhr);
+        laeuft = false;
+        if (neu) {
+          rekord = punkte;
+          merke(REKORD, String(rekord));
+        }
+        anzeige();
+        $("ePunkte").textContent = punkte;
+        $("eWpm").textContent = tempo;
+        $("eWoerter").textContent = woerter;
+        $("eGenau").textContent = genau();
+        $("neuerRekord").hidden = !neu;
+        $("rang").textContent =
+          tempo >= 65
+            ? "Tipp-Legende"
+            : tempo >= 45
+              ? "Humboldt-Champion"
+              : tempo >= 28
+                ? "Nachwende-Profi"
+                : "Kiez-Anfänger";
+        zeige("ende");
+        melodie([784, 659, 523, 0, 659, 784, 1047], 0.11);
+        // Wer noch mitten im Tippen ist, soll nicht aus Versehen neu starten
+        $("nochmal").disabled = true;
+        setTimeout(() => {
+          $("nochmal").disabled = false;
+          if (!$("ende").hidden) $("nochmal").focus();
+        }, 700);
+      };
+
+      const menue = () => {
+        clearInterval(uhr);
+        laeuft = false;
+        bahn(0);
+        zeige("menue");
+        modi.find((knopf) => knopf.dataset.modus === modus).focus();
+      };
+
+      const abschicken = () => {
+        const da = eingabe.value.trim();
+
+        if (!laeuft || !da) return;
+        getippt += Math.max(wort.length, da.length);
+        if (da === wort) {
+          woerter += 1;
+          richtig += wort.length;
+          serie += 1;
+          punkte += wort.length * 10 * faktor();
+          if (serie % 3 === 0 && serie <= 12) melodie([880, 1109, 1319], 0.05);
+          else piep(880);
+        } else {
+          richtig += [...da].filter((zeichen, i) => zeichen === wort[i]).length;
+          serie = 0;
+          piep(150, 0.14, 0, "sawtooth");
+        }
+        anzeige();
+        naechstes();
+      };
+
+      const maleTon = () => {
+        $("ton").textContent = ton ? "Ton an" : "Ton aus";
+        $("ton").setAttribute("aria-pressed", ton);
+      };
+
+      modi.forEach((knopf, i) => {
+        knopf.addEventListener("click", () => los(knopf.dataset.modus));
+        knopf.addEventListener("keydown", (ev) => {
+          const schritt = { ArrowDown: 1, ArrowUp: 2 }[ev.key];
+
+          if (!schritt) return;
+          ev.preventDefault();
+          modi[(i + schritt) % modi.length].focus();
+          piep(520, 0.04);
+        });
+      });
+
+      eingabe.addEventListener("input", () => {
+        if (eingabe.value === wort) abschicken();
+        else maleWort();
+      });
+      eingabe.addEventListener("keydown", (ev) => {
+        // Leertaste schickt ab, außer das Wort hat an der Stelle selbst eine
+        const leer = ev.key === " " && wort[eingabe.value.length] !== " ";
+
+        if (ev.isComposing || (ev.key !== "Enter" && !leer)) return;
+        ev.preventDefault();
+        abschicken();
+      });
+
+      $("weiter").addEventListener("click", () => {
+        abschicken();
+        eingabe.focus();
+      });
+      $("abbruch").addEventListener("click", menue);
+      $("zumMenue").addEventListener("click", menue);
+      $("nochmal").addEventListener("click", () => los());
+      $("ton").addEventListener("click", () => {
+        ton = !ton;
+        merke(TON, ton ? "an" : "aus");
+        maleTon();
+        piep(700);
+        if (laeuft) eingabe.focus();
+      });
+
+      maleTon();
+      anzeige();
+      menue();
+    </script>
+  </body>
+</html>

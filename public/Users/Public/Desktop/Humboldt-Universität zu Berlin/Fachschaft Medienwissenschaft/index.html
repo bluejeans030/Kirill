@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fachschaft Medienwissenschaft</title>
+    <meta name="description" content="Fachschaft Medienwissenschaft an der HU Berlin, gegründet von Kirill Gagay." />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        background: #fff;
+        color: #111;
+        font: 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+        padding: clamp(20px, 5vw, 56px);
+      }
+
+      main {
+        display: grid;
+        gap: clamp(36px, 6vw, 64px);
+        margin: 0 auto;
+        max-width: 1000px;
+      }
+
+      header {
+        align-items: center;
+        display: grid;
+        gap: clamp(20px, 5vw, 56px);
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      }
+
+      h1 {
+        font-size: clamp(28px, 5.4vw, 54px);
+        letter-spacing: -0.02em;
+        line-height: 1.08;
+        text-wrap: balance;
+      }
+
+      h2 {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+
+      p {
+        max-width: 62ch;
+      }
+
+      header p {
+        font-size: 19px;
+        margin-top: 16px;
+      }
+
+      a {
+        color: #0b46b8;
+      }
+
+      img {
+        display: block;
+        height: auto;
+        width: 100%;
+      }
+
+      .bilder {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .bilder figure {
+        grid-column: span 3;
+      }
+
+      .bilder figure:nth-child(n + 3) {
+        grid-column: span 2;
+      }
+
+      .bilder img {
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+
+      .bilder .pixel {
+        image-rendering: pixelated;
+        object-position: top;
+      }
+
+      @media (width < 620px) {
+        header {
+          grid-template-columns: 1fr;
+        }
+
+        header img {
+          max-width: 240px;
+        }
+
+        .bilder figure:nth-child(n) {
+          grid-column: 1 / -1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="Logo.webp" width="800" height="800" alt="Logo der FSI Medienwissenschaft HU Berlin: Jockey auf galoppierendem Pferd" />
+        <div>
+          <h1>Fachschaft Medienwissenschaft, HU Berlin</h1>
+          <p><strong>Gegründet von mir, Kirill Gagay.</strong></p>
+        </div>
+      </header>
+
+      <section>
+        <h2>Was wir machen</h2>
+        <p>
+          Beratung, Filmabende und studentische Projekte am Institut für
+          Kulturwissenschaft und Medienwissenschaft. Das Plenum im
+          Sommersemester 2026 war donnerstags um 14 Uhr im Signallabor. Und weil
+          Medienwissenschaft auch heißt, dass man mal reinguckt, schrauben wir
+          Geräte auf.
+        </p>
+      </section>
+
+      <section class="bilder" aria-label="Fotos">
+        <figure>
+          <img src="Netzteil.webp" alt="Aufgeschraubtes Computernetzteil auf einem Tisch, zwei Hände halten das Gehäuse" />
+        </figure>
+        <figure>
+          <img src="Mikroskop.webp" alt="Mikroskop mit beleuchtetem Chip, daneben Laptop und Lüfter" />
+        </figure>
+        <figure>
+          <img src="Platine%20durchs%20Mikroskop.webp" alt="Türkise Platine mit winzigen Bauteilen, durchs Okular fotografiert" loading="lazy" />
+        </figure>
+        <figure>
+          <img src="Mainboard.webp" alt="Hände halten ein grünes Mainboard" loading="lazy" />
+        </figure>
+        <figure>
+          <img class="pixel" src="Pferd.webp" alt="Pixelzeichnung: Ein Pferd denkt: What do you mean? You've never seen Bladerunner?" loading="lazy" />
+        </figure>
+      </section>
+
+      <section>
+        <h2>HU am I?</h2>
+        <p>
+          Unser studentisches Filmscreening im Medientheater, 2025 und 2026.
+          <a href="../../HU%20am%20I/index.html">Plakate und Programm</a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

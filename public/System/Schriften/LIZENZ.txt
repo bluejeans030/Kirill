@@ -1,0 +1,11 @@
+Kiezpixel.woff2
+
+Verkleinerte Fassung von "Press Start 2P" (nur lateinische Zeichen, als WOFF2).
+Umbenannt, weil die Lizenz den Originalnamen für geänderte Fassungen reserviert.
+
+Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net),
+with Reserved Font Name "Press Start 2P"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: https://openfontlicense.org
+Copyright und Lizenzhinweis stehen auch in den Metadaten der Schriftdatei.

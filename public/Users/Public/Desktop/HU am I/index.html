@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HU am I?</title>
+    <meta name="description" content="Studentisches Filmscreening im Medientheater der HU Berlin, 2025 und 2026. Organisiert von Kirill Gagay." />
+    <style>
+      @font-face {
+        font-family: Kiezpixel;
+        font-display: swap;
+        src: url("../../../../System/Schriften/Kiezpixel.woff2") format("woff2");
+      }
+
+      :root {
+        color-scheme: dark;
+        --grund: #14151c;
+        --gruen: #b6ff1f;
+        --orange: #ff7a1a;
+        --text: #e9e9e2;
+        --matt: #a3a59c;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        background: var(--grund);
+        color: var(--text);
+        font: 17px/1.6 ui-monospace, Menlo, Consolas, monospace;
+        padding: clamp(20px, 5vw, 56px);
+      }
+
+      main {
+        display: grid;
+        gap: clamp(48px, 9vw, 96px);
+        margin: 0 auto;
+        max-width: 1040px;
+      }
+
+      h1,
+      h2 {
+        color: var(--gruen);
+        font-family: Kiezpixel, ui-monospace, monospace;
+        font-weight: 400;
+        line-height: 1.3;
+      }
+
+      h1 {
+        font-size: clamp(30px, 9.5vw, 84px);
+      }
+
+      h2 {
+        font-size: clamp(20px, 5vw, 34px);
+        margin-bottom: 18px;
+      }
+
+      h2 em {
+        color: var(--orange);
+        font-style: normal;
+      }
+
+      p {
+        margin-bottom: 1em;
+        max-width: 60ch;
+      }
+
+      .vorspann {
+        font-size: clamp(18px, 2.6vw, 22px);
+        margin: 24px 0 0;
+      }
+
+      .abend {
+        align-items: start;
+        display: grid;
+        gap: clamp(24px, 4vw, 48px);
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      }
+
+      .abend > * {
+        min-width: 0;
+      }
+
+      a {
+        color: var(--gruen);
+      }
+
+      a:focus-visible {
+        outline: 3px solid var(--orange);
+        outline-offset: 3px;
+      }
+
+      img {
+        display: block;
+        height: auto;
+        width: 100%;
+      }
+
+      figure + figure {
+        margin-top: 20px;
+        max-width: 60%;
+      }
+
+      figcaption {
+        color: var(--matt);
+        font-size: 14px;
+        margin-top: 8px;
+      }
+
+      .wann {
+        color: var(--orange);
+      }
+
+      table {
+        border-collapse: collapse;
+        margin: 8px 0 24px;
+        width: 100%;
+      }
+
+      caption {
+        color: var(--matt);
+        padding-bottom: 6px;
+        text-align: left;
+      }
+
+      td {
+        border-top: 1px solid #3a3c49;
+        padding: 8px 0;
+        vertical-align: top;
+      }
+
+      td:last-child {
+        color: var(--matt);
+        padding-left: 12px;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      @media (width < 700px) {
+        .abend {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>HU am I?</h1>
+        <p class="vorspann">
+          Studis drehen Filme, und dann liegen die auf irgendeiner Festplatte.
+          Dafür gibt's HU am I?: ein Abend, eine große Leinwand, das
+          Medientheater der HU. Ich hab das organisiert. Zweimal inzwischen.
+        </p>
+      </header>
+
+      <section class="abend">
+        <div>
+          <figure>
+            <a href="Plakat%202025.webp"><img src="Plakat%202025.webp" width="1131" height="1600" alt="Plakat zum Screening am 26. Juni 2025: ein Reh, dessen Auge grün und pink leuchtet" /></a>
+          </figure>
+          <figure>
+            <a href="Plakat%202025%20in%20Gr%C3%BCn.webp"><img src="Plakat%202025%20in%20Gr%C3%BCn.webp" alt="Zweites Plakat 2025: vier Mal das Rehauge auf grünem Grund" loading="lazy" /></a>
+            <figcaption>Das Reh gab's auch in Grün.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h2>Der erste Abend</h2>
+          <p class="wann">26. Juni 2025, Medientheater</p>
+          <p>
+            Das erste Screening im Medientheater am Institut für
+            Kulturwissenschaft und Medienwissenschaft der Humboldt-Universität.
+          </p>
+          <p>
+            Der Name ist halb Kalauer, halb ernst gemeint. Who am I, nur eben
+            mit HU.
+          </p>
+        </div>
+      </section>
+
+      <section class="abend">
+        <div>
+          <h2>HU am I? <em>zwei</em></h2>
+          <p class="wann">17. Juni 2026, 18 Uhr, Medientheater, Georgenstraße 47</p>
+          <p>
+            Ein Jahr später ging's weiter, und auch die Fortführung habe ich
+            organisiert. MeWi und KuWi zusammen, das zweite studentische
+            Screening.
+          </p>
+          <p>
+            Einreichen durften alle, egal aus welchem Studiengang: Fiktion,
+            Doku, Animation, Experimentelles, höchstens 20 Minuten. Wer nicht
+            mit dem eigenen Namen auf die Leinwand wollte, nahm ein Pseudonym.
+            Eintritt frei, Getränke und Snacks waren da.
+          </p>
+          <table>
+            <caption>Block eins, 18:00 bis 18:45</caption>
+            <tbody>
+              <tr><td>Was weißt Du, Steinerere?</td><td>10 min</td></tr>
+              <tr><td>My name is flower</td><td>17 min</td></tr>
+              <tr><td>Nel Tempio</td><td>9 min</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>Block zwei, 19:00 bis 20:00</caption>
+            <tbody>
+              <tr><td>Liminal</td><td>11 min</td></tr>
+              <tr><td>Apocalyptic Dream</td><td>4 min</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure>
+          <a href="Plakat%20HU%20am%20I%20zwei.webp"><img src="Plakat%20HU%20am%20I%20zwei.webp" width="1131" height="1600" alt="Plakat HU am I? zwei: eine lachende rote und eine weinende blaue Theatermaske in Pixeloptik" loading="lazy" /></a>
+          <figcaption>Plakat: Antonela Bender</figcaption>
+        </figure>
+      </section>
+    </main>
+  </body>
+</html>
