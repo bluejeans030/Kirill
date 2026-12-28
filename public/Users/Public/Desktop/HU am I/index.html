@@ -3,8 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>HU am I?</title>
+    <title>HU am I? Filmscreening an der HU Berlin</title>
     <meta name="description" content="Studentisches Filmscreening im Medientheater der HU Berlin, 2025 und 2026. Organisiert von Kirill Gagay." />
+    <link rel="canonical" href="https://kirill-gagay.de/Users/Public/Desktop/HU%20am%20I/index.html" />
+    <link rel="icon" href="/favicon.ico" />
     <style>
       @font-face {
         font-family: Kiezpixel;
@@ -143,6 +145,11 @@
           grid-template-columns: 1fr;
         }
       }
+
+      footer {
+        margin: clamp(36px, 6vw, 64px) auto 0;
+        max-width: 1040px;
+      }
     </style>
   </head>
   <body>
@@ -217,5 +224,12 @@
         </figure>
       </section>
     </main>
+    <footer>
+      <a href="/">Startseite</a> · <a href="/ueber-mich/">Über Kirill Gagay</a>
+    </footer>
+    <script>
+      // Im Laptop steckt die Seite in einem Fenster, da braucht es den Fuß nicht
+      if (window.self !== window.top) document.querySelector("footer").remove();
+    </script>
   </body>
 </html>

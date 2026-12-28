@@ -122,13 +122,16 @@ export const StyledFuss = styled.footer`
   position: fixed;
   z-index: 70;
 
+  a,
   button {
     background: none;
     color: rgb(255 255 255 / 72%);
     cursor: pointer;
     font-size: 11px;
     height: 24px;
+    line-height: 24px;
     padding: 0 8px;
+    text-decoration: none;
     text-shadow: 0 1px 3px rgb(0 0 0 / 80%);
 
     &:hover {
@@ -140,6 +143,16 @@ export const StyledFuss = styled.footer`
       outline-offset: -2px;
     }
   }
+`;
+
+// Nicht zu sehen, wird aber vorgelesen
+export const StyledVorlesetext = styled.div`
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 `;
 
 export const StyledHinweis = styled.p`

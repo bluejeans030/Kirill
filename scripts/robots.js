@@ -1,76 +1,55 @@
-const { readdirSync, statSync, writeFileSync } = require("fs");
-const { extname, join } = require("path");
+const { existsSync, writeFileSync } = require("fs");
+const { join } = require("path");
 const { author } = require("../package.json");
 
-const xmlUrls = [];
+const DESKTOP = "Users/Public/Desktop";
 
-const buildAppSitemap = (path) => {
-  readdirSync(path).forEach((entry) => {
-    if (statSync(join(path, entry)).isDirectory()) {
-      xmlUrls.push(
-        `<url><loc>${author.url}/?app=${entry.replace(/-/g, "")}</loc></url>`
-      );
-    }
-  });
+// Nur Seiten, die auch ohne den Desktop im Laptop etwas zeigen
+const SEITEN = [
+  { bilder: ["screenshot.png"], pfad: "" },
+  { bilder: [], pfad: "ueber-mich/" },
+  {
+    bilder: ["Logo.webp", "Mikroskop.webp", "Platine durchs Mikroskop.webp"],
+    pfad: `${DESKTOP}/Humboldt-Universität zu Berlin/Fachschaft Medienwissenschaft/index.html`,
+  },
+  {
+    bilder: ["Plakat 2025.webp", "Plakat HU am I zwei.webp"],
+    pfad: `${DESKTOP}/HU am I/index.html`,
+  },
+];
+
+const adresse = (pfad) => `${author.url}/${encodeURI(pfad)}`;
+
+// Umbenannte Dateien sollen hier auffallen und nicht erst bei Google
+const pruefe = (datei) => {
+  if (!existsSync(join("public", datei))) {
+    throw new Error(`Sitemap: ${datei} fehlt`);
+  }
 };
 
-const buildFileSitemap = (path, excludePaths, callback) => {
-  const publicPath = join("public/", path);
+const eintraege = SEITEN.map(({ bilder, pfad }) => {
+  const ordner = pfad.slice(0, pfad.lastIndexOf("/") + 1);
+  const dateien = bilder.map((bild) => `${ordner}${bild}`);
 
-  readdirSync(publicPath).forEach((entry) => {
-    const entryPath = join(path, entry);
-    const urlEntryPath = entryPath.replace(/\\/g, "/");
-    const stats = statSync(join(publicPath, entry));
+  dateien.forEach(pruefe);
+  if (pfad) pruefe(pfad);
 
-    if (stats.isDirectory()) {
-      if (!excludePaths.includes(urlEntryPath)) {
-        buildFileSitemap(entryPath, excludePaths, callback);
-      }
-    } else if (![".ini", ".url"].includes(extname(entry).toLowerCase())) {
-      const encodedUrlEntryPath = encodeURI(urlEntryPath).replace(/'/g, "%27");
+  const bildliste = dateien
+    .map(
+      (datei) =>
+        `<image:image><image:loc>${adresse(datei)}</image:loc></image:image>`
+    )
+    .join("");
 
-      xmlUrls.push(
-        callback(
-          `${author.url}/?url=${encodedUrlEntryPath}`,
-          new Date(stats.mtime - new Date().getTimezoneOffset() * 60000)
-            .toISOString()
-            .substring(0, 10),
-          `${author.url}/${encodedUrlEntryPath}`
-        )
-      );
-    }
-  });
-};
-
-buildAppSitemap("components/apps");
-
-buildFileSitemap(
-  "Users/Public/Documents",
-  [],
-  (path, mtime) => `<url><loc>${path}</loc><lastmod>${mtime}</lastmod></url>`
-);
-
-buildFileSitemap(
-  "Users/Public/Pictures",
-  ["Users/Public/Pictures/Blog"],
-  (path, mtime, url) =>
-    `<url><loc>${path}</loc><image:image><image:loc>${url}</image:loc></image:image><lastmod>${mtime}</lastmod></url>`
-);
+  return `<url><loc>${adresse(pfad)}</loc>${bildliste}</url>`;
+});
 
 writeFileSync(
   "public/sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${xmlUrls.join(
-    ""
-  )}</urlset>`,
-  {
-    flag: "w",
-  }
+  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${eintraege.join("")}</urlset>`
 );
 
 writeFileSync(
   "public/robots.txt",
-  `User-agent: *\nAllow: /\n\nSitemap: ${author.url}/sitemap.xml\n`,
-  {
-    flag: "w",
-  }
+  `User-agent: *\nAllow: /\n\nSitemap: ${author.url}/sitemap.xml\n`
 );

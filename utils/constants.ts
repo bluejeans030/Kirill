@@ -384,7 +384,7 @@ export const PACKAGE_DATA = {
     url: "https://kirill-gagay.de",
   },
   description:
-    "Persönliches 3D-Portfolio von Kirill Gagay aus Berlin: Schreibtisch mit HU Berlin, S-Bahn, Fernsehturm, Krumme Lanke, interaktivem daedalOS-Laptop und deutschem Tipp-Spiel.",
+    "Kirill Gagay aus Berlin: Medienwissenschaft (M.A.) und Kulturwissenschaft (B.A.) an der Humboldt-Universität (HU). Projekte aus Web, 3D, Elektronik und Film.",
   license: "MIT",
   version: "2.0.0",
 };

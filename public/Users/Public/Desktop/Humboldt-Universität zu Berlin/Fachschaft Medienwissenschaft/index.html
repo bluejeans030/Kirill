@@ -3,8 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Fachschaft Medienwissenschaft</title>
+    <title>Fachschaft Medienwissenschaft, HU Berlin</title>
     <meta name="description" content="Fachschaft Medienwissenschaft an der HU Berlin, mitbegründet und als Finanzverantwortlicher mitverwaltet von Kirill Gagay." />
+    <link rel="canonical" href="https://kirill-gagay.de/Users/Public/Desktop/Humboldt-Universit%C3%A4t%20zu%20Berlin/Fachschaft%20Medienwissenschaft/index.html" />
+    <link rel="icon" href="/favicon.ico" />
     <style>
       * {
         box-sizing: border-box;
@@ -100,6 +102,11 @@
           grid-column: 1 / -1;
         }
       }
+
+      footer {
+        margin: clamp(36px, 6vw, 64px) auto 0;
+        max-width: 1000px;
+      }
     </style>
   </head>
   <body>
@@ -163,5 +170,12 @@
         </p>
       </section>
     </main>
+    <footer>
+      <a href="/">Startseite</a> · <a href="/ueber-mich/">Über Kirill Gagay</a>
+    </footer>
+    <script>
+      // Im Laptop steckt die Seite in einem Fenster, da braucht es den Fuß nicht
+      if (window.self !== window.top) document.querySelector("footer").remove();
+    </script>
   </body>
 </html>

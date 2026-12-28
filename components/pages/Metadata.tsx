@@ -14,43 +14,41 @@ import {
   isDynamicIcon,
 } from "utils/functions";
 
-const { author, description } = PACKAGE_DATA;
+const { description } = PACKAGE_DATA;
 
 // Im Tab steht immer nur der Name, egal welches Fenster im Laptop offen ist
 const TAB_TITLE = "Kirill Gagay";
-const SITE_TITLE = "Kirill Gagay — Berlin | Interaktives 3D-Portfolio";
+const SHARE_TITLE = "Kirill Gagay | Medienwissenschaft, HU Berlin";
 const SITE_URL = "https://kirill-gagay.de/";
-const SITE_KEYWORDS =
-  "Kirill Gagay, Berlin, Portfolio, Humboldt-Universität zu Berlin, Krumme Lanke, Fernsehturm, S-Bahn Berlin, Dreamer3000, Seoul, Webentwicklung, 3D Portfolio, daedalOS";
+const SHARE_IMAGE = `${SITE_URL}screenshot.png`;
+const SHARE_IMAGE_ALT =
+  "Schreibtisch mit Laptop am Wasser, links die Humboldt-Universität, rechts S-Bahn und Fernsehturm";
 
+// Gleiche @id wie auf /ueber-mich/, damit Suchmaschinen beides derselben Person zuordnen
 const JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Person",
-      address: {
-        "@type": "PostalAddress",
-        addressCountry: "DE",
-        addressLocality: "Berlin",
-      },
-      alumniOf: {
-        "@type": "CollegeOrUniversity",
-        name: "Humboldt-Universität zu Berlin",
-      },
-      email: "mailto:kirillberlin1991@gmail.com",
+      "@id": `${SITE_URL}#website`,
+      "@type": "WebSite",
+      about: { "@id": `${SITE_URL}#person` },
+      description,
+      inLanguage: "de-DE",
       name: "Kirill Gagay",
-      sameAs: ["https://github.com/bluejeans030"],
       url: SITE_URL,
     },
     {
-      "@type": "WebSite",
-      author: {
-        "@type": "Person",
-        name: "Kirill Gagay",
+      "@id": `${SITE_URL}#person`,
+      "@type": "Person",
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: "Humboldt-Universität zu Berlin",
+        url: "https://www.hu-berlin.de/",
       },
-      description,
-      inLanguage: "de-DE",
-      name: "Kirill Gagay — Berlin",
+      homeLocation: { "@type": "City", name: "Berlin" },
+      mainEntityOfPage: `${SITE_URL}ueber-mich/`,
+      name: "Kirill Gagay",
+      sameAs: ["https://github.com/bluejeans030"],
       url: SITE_URL,
     },
   ],
@@ -100,23 +98,25 @@ const Metadata: FC = () => (
       name="viewport"
     />
     <meta content={description} name="description" />
-    <meta content={SITE_KEYWORDS} name="keywords" />
     <meta content="Kirill Gagay" name="author" />
-    <meta content="index, follow" name="robots" />
+    <meta content="index, follow, max-image-preview:large" name="robots" />
     <meta content="DE-BE" name="geo.region" />
     <meta content="Berlin" name="geo.placename" />
     <link href={SITE_URL} rel="canonical" />
-    <meta content={SITE_TITLE} property="og:title" />
+    <meta content={SHARE_TITLE} property="og:title" />
     <meta content="website" property="og:type" />
     <meta content="de_DE" property="og:locale" />
-    <meta content="Kirill Gagay — Berlin" property="og:site_name" />
+    <meta content="Kirill Gagay" property="og:site_name" />
     <meta content={SITE_URL} property="og:url" />
-    <meta content={`${author.url}/screenshot.png`} property="og:image" />
+    <meta content={SHARE_IMAGE} property="og:image" />
+    <meta content="1200" property="og:image:width" />
+    <meta content="630" property="og:image:height" />
+    <meta content={SHARE_IMAGE_ALT} property="og:image:alt" />
     <meta content={description} property="og:description" />
     <meta content="summary_large_image" name="twitter:card" />
-    <meta content={SITE_TITLE} name="twitter:title" />
+    <meta content={SHARE_TITLE} name="twitter:title" />
     <meta content={description} name="twitter:description" />
-    <meta content={`${author.url}/screenshot.png`} name="twitter:image" />
+    <meta content={SHARE_IMAGE} name="twitter:image" />
     <script
       // eslint-disable-next-line react/no-danger
       dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}

@@ -11,6 +11,7 @@ import {
   StyledKnopf,
   StyledLoeten,
   StyledOberflaeche,
+  StyledVorlesetext,
 } from "components/system/BerlinScene/StyledBerlinScene";
 import {
   type Griff,
@@ -181,11 +182,34 @@ const BerlinScene: FC<BerlinSceneProps> = ({
     return () => window.removeEventListener("keydown", taste);
   }, [blick, isInsideLaptop, onExitLaptop, recht, schau]);
 
+  // Von „Über mich“ geht es mit /#impressum direkt zum richtigen Text
+  useEffect(() => {
+    const seite = window.location.hash.slice(1);
+
+    if (seite === "datenschutz" || seite === "impressum") {
+      // Beim Bauen gibt es noch keine Adresse, deshalb erst hier
+      // eslint-disable-next-line react/set-state-in-effect
+      setRecht(seite);
+    }
+  }, []);
+
   const bereit = lage === "bereit";
   const alleFertig = stand.fertig === stand.gesamt;
 
   return (
     <>
+      {/* Für alle, die das 3D-Bild nicht sehen */}
+      <StyledVorlesetext>
+        <h1>Kirill Gagay</h1>
+        <p>
+          Persönliche Webseite von Kirill Gagay aus Berlin. Medienwissenschaft
+          (M.A.) und Kulturwissenschaft (B.A.) an der Humboldt-Universität zu
+          Berlin, dazu Projekte aus Web, 3D, Elektronik und Film. Die Startseite
+          ist eine 3D-Szene mit einem Schreibtisch am Wasser, der Laptop darauf
+          öffnet die Projekte.
+        </p>
+      </StyledVorlesetext>
+
       <StyledBuehne
         ref={buehne}
         $bild={withBasePath("/models/berlin_vorschau.webp")}
@@ -261,6 +285,7 @@ const BerlinScene: FC<BerlinSceneProps> = ({
 
       {/* Steht immer unten links, auch bei offenem Laptop */}
       <StyledFuss>
+        <a href={withBasePath("/ueber-mich/")}>Über mich</a>
         <button onClick={() => setRecht("impressum")} type="button">
           Impressum
         </button>
