@@ -1,6 +1,6 @@
 # Humboldt-Universität zu Berlin
 
-Hier habe ich meinen Bachelor in Kulturwissenschaft gemacht. Jetzt sitze ich am Master in Medienwissenschaft.
+Hier habe ich meinen Bachelor in Kulturwissenschaft und danach meinen Master in Medienwissenschaft gemacht.
 
 ## Mitgründer der Fachschaft Medienwissenschaft
 

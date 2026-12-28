@@ -40,7 +40,7 @@ const JSON_LD = {
     {
       "@id": `${SITE_URL}#person`,
       "@type": "Person",
-      affiliation: {
+      alumniOf: {
         "@type": "CollegeOrUniversity",
         name: "Humboldt-Universität zu Berlin",
         url: "https://www.hu-berlin.de/",
