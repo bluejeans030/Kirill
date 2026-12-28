@@ -16,9 +16,7 @@ import {
   FILE_MENU_ITEMS,
   FOLDER_MENU_ITEMS,
   ROOT_FOLDER_VIEW,
-  TEST_APP_ICON,
   TEST_APP_TITLE,
-  TEST_APP_TITLE_TEXT,
   TEST_DESKTOP_FILE,
   TEST_IMAGE_NAME,
   TEST_ROOT_ARCHIVE,
@@ -416,26 +414,14 @@ test.describe("has files & folders", () => {
   });
 });
 
-test("can change page title", async ({ page }) => {
-  const focusedAppPageTitle = `${TEST_APP_TITLE_TEXT} - ${BASE_APP_TITLE}`;
-
-  await pageHasTitle(focusedAppPageTitle, { page });
-
-  await clickFirstDesktopEntry({ page });
+test("keeps page title and icon", async ({ page }) => {
   await pageHasTitle(BASE_APP_TITLE, { page });
-
-  await focusOnWindow({ page });
-  await pageHasTitle(focusedAppPageTitle, { page });
-});
-
-test("can change page icon", async ({ page }) => {
-  await pageHasIcon(TEST_APP_ICON, { page });
-
-  await clickFirstDesktopEntry({ page });
   await pageHasIcon(BASE_APP_FAVICON, { page });
 
+  await clickFirstDesktopEntry({ page });
   await focusOnWindow({ page });
-  await pageHasIcon(TEST_APP_ICON, { page });
+  await pageHasTitle(BASE_APP_TITLE, { page });
+  await pageHasIcon(BASE_APP_FAVICON, { page });
 });
 
 test.describe("has context menu", () => {
@@ -519,15 +505,5 @@ test.describe("has navigation", () => {
 
     await clickContextMenuEntry(/^My PC$/, { page });
     await windowTitlebarTextIsVisible(/^My PC$/, { page });
-  });
-
-  test("can blur via desktop click after navigation", async ({ page }) => {
-    await pageHasTitle(`System - ${BASE_APP_TITLE}`, { page });
-
-    const { width = 0 } =
-      (await page.locator(DESKTOP_SELECTOR).boundingBox()) || {};
-
-    await clickDesktop({ page }, false, width - 25, 25);
-    await pageHasTitle(BASE_APP_TITLE, { page });
   });
 });

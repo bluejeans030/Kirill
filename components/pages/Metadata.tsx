@@ -1,9 +1,12 @@
 import Head from "next/head";
 import { useCursor } from "components/pages/hooks/useCursor";
-import { useFaviconAndTitle } from "components/pages/hooks/useFaviconAndTitle";
 import desktopIcons from "public/.index/desktopIcons.json";
 import { srcSetWithBasePath, withBasePath } from "utils/basePath";
-import { HIGH_PRIORITY_ELEMENT, PACKAGE_DATA } from "utils/constants";
+import {
+  FAVICON_BASE_PATH,
+  HIGH_PRIORITY_ELEMENT,
+  PACKAGE_DATA,
+} from "utils/constants";
 import {
   getExtension,
   getMimeType,
@@ -13,6 +16,8 @@ import {
 
 const { author, description } = PACKAGE_DATA;
 
+// Im Tab steht immer nur der Name, egal welches Fenster im Laptop offen ist
+const TAB_TITLE = "Kirill Gagay";
 const SITE_TITLE = "Kirill Gagay — Berlin | Interaktives 3D-Portfolio";
 const SITE_URL = "https://kirill-gagay.de/";
 const SITE_KEYWORDS =
@@ -81,44 +86,45 @@ const PreloadIcons: FC = () => (
   </>
 );
 
-const Metadata: FC = () => {
-  const { Favicon, title } = useFaviconAndTitle();
-
-  return (
-    <Head>
-      <title>{title || SITE_TITLE}</title>
-      {Favicon}
-      <meta
-        content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, interactive-widget=resizes-content"
-        name="viewport"
-      />
-      <meta content={description} name="description" />
-      <meta content={SITE_KEYWORDS} name="keywords" />
-      <meta content="Kirill Gagay" name="author" />
-      <meta content="index, follow" name="robots" />
-      <meta content="DE-BE" name="geo.region" />
-      <meta content="Berlin" name="geo.placename" />
-      <link href={SITE_URL} rel="canonical" />
-      <meta content={SITE_TITLE} property="og:title" />
-      <meta content="website" property="og:type" />
-      <meta content="de_DE" property="og:locale" />
-      <meta content="Kirill Gagay — Berlin" property="og:site_name" />
-      <meta content={SITE_URL} property="og:url" />
-      <meta content={`${author.url}/screenshot.png`} property="og:image" />
-      <meta content={description} property="og:description" />
-      <meta content="summary_large_image" name="twitter:card" />
-      <meta content={SITE_TITLE} name="twitter:title" />
-      <meta content={description} name="twitter:description" />
-      <meta content={`${author.url}/screenshot.png`} name="twitter:image" />
-      <script
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
-        type="application/ld+json"
-      />
-      <PreloadIcons />
-      {useCursor()}
-    </Head>
-  );
-};
+const Metadata: FC = () => (
+  <Head>
+    <title>{TAB_TITLE}</title>
+    <link
+      href={withBasePath(FAVICON_BASE_PATH)}
+      rel="icon"
+      sizes="16x16 32x32 48x48 64x64"
+      type={getMimeType(FAVICON_BASE_PATH)}
+    />
+    <meta
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, interactive-widget=resizes-content"
+      name="viewport"
+    />
+    <meta content={description} name="description" />
+    <meta content={SITE_KEYWORDS} name="keywords" />
+    <meta content="Kirill Gagay" name="author" />
+    <meta content="index, follow" name="robots" />
+    <meta content="DE-BE" name="geo.region" />
+    <meta content="Berlin" name="geo.placename" />
+    <link href={SITE_URL} rel="canonical" />
+    <meta content={SITE_TITLE} property="og:title" />
+    <meta content="website" property="og:type" />
+    <meta content="de_DE" property="og:locale" />
+    <meta content="Kirill Gagay — Berlin" property="og:site_name" />
+    <meta content={SITE_URL} property="og:url" />
+    <meta content={`${author.url}/screenshot.png`} property="og:image" />
+    <meta content={description} property="og:description" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content={SITE_TITLE} name="twitter:title" />
+    <meta content={description} name="twitter:description" />
+    <meta content={`${author.url}/screenshot.png`} name="twitter:image" />
+    <script
+      // eslint-disable-next-line react/no-danger
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+      type="application/ld+json"
+    />
+    <PreloadIcons />
+    {useCursor()}
+  </Head>
+);
 
 export default Metadata;
